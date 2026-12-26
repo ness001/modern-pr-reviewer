@@ -19,14 +19,9 @@
 
 ## Quick Start
 
-```bash
-pnpm install
-pnpm run build
-```
-
-1. Open `edge://extensions` or `chrome://extensions`.
-2. Enable **Developer mode**.
-3. Click **Load unpacked** and select the `dist/` folder.
+1. Download the `modern-pr-reviewer-v*.zip` asset from the [latest release](https://github.com/ness001/modern-pr-reviewer/releases/latest) and extract it.
+2. Open `edge://extensions` or `chrome://extensions` and enable **Developer mode**.
+3. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
 4. Open a Pull Request or Merge Request on any supported host:
    - **Azure DevOps:** `https://dev.azure.com/<org>/<project>/_git/<repo>/pullrequest/<id>` or `https://<org>.visualstudio.com/.../_git/<repo>/pullrequest/<id>`
    - **GitHub / GitHub Enterprise:** `https://github.com/<owner>/<repo>/pull/<id>`
