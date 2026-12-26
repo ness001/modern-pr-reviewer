@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a bug in Modern PR Reviewer
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: PR Platform
+      options:
+        - Azure DevOps
+        - GitHub / GitHub Enterprise
+        - GitLab (cloud or self-hosted)
+        - Bitbucket (cloud or Server/DC)
+        - Other webpage (selection Explain)
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Include browser version, provider mode (Local / OpenAI-compatible), and observed vs. expected behavior.
+    validations:
+      required: true
