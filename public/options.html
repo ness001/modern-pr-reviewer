@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern PR Reviewer — Settings</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 32px 16px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mpr-opt-main {
+        max-width: 540px;
+        margin: 0 auto;
+        padding: 24px 26px;
+        background: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      }
+      .mpr-opt-title {
+        margin: 0 0 6px;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .mpr-opt-intro {
+        margin: 0 0 22px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #475569;
+      }
+      .mpr-opt-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .mpr-opt-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #1e293b;
+        min-width: 0;
+      }
+      .mpr-opt-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .mpr-opt-label-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .mpr-opt-input {
+        width: 100%;
+        height: 36px;
+        padding: 0 10px;
+        border-radius: 7px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #0f172a;
+        font-family: inherit;
+        font-size: 13px;
+        transition: border-color 140ms ease, box-shadow 140ms ease;
+      }
+      .mpr-opt-input:hover { border-color: #94a3b8; }
+      .mpr-opt-input:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      }
+      .mpr-opt-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        align-items: end;
+      }
+      .mpr-opt-btn-small {
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #0f172a;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
+      }
+      .mpr-opt-btn-small:hover:not(:disabled) { background: #f1f5f9; border-color: #94a3b8; }
+      .mpr-opt-btn-small:active:not(:disabled) { transform: scale(0.98); }
+      .mpr-opt-btn-small:disabled { opacity: 0.5; cursor: not-allowed; }
+      .mpr-opt-btn-small:focus-visible,
+      .mpr-opt-btn-primary:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      .mpr-opt-footer {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-top: 4px;
+      }
+      .mpr-opt-btn-primary {
+        padding: 9px 18px;
+        border-radius: 7px;
+        border: none;
+        background: #0f172a;
+        color: #ffffff;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        transition: background-color 140ms ease, transform 90ms ease;
+      }
+      .mpr-opt-btn-primary:hover { background: #1e293b; }
+      .mpr-opt-btn-primary:active { transform: scale(0.98); }
+      .mpr-opt-error {
+        font-size: 12px;
+        color: #b91c1c;
+        padding: 8px 10px;
+        border-radius: 7px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+      }
+      .mpr-opt-saved {
+        font-size: 13px;
+        font-weight: 500;
+        color: #166534;
+        animation: mpr-fade-in 160ms ease-out;
+      }
+      @keyframes mpr-fade-in {
+        from { opacity: 0; transform: translateY(2px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @media (max-width: 480px) {
+        body { padding: 16px 12px; }
+        .mpr-opt-main { padding: 18px 16px; }
+        .mpr-opt-grid { grid-template-columns: 1fr; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="options.js"></script>
+  </body>
+</html>
