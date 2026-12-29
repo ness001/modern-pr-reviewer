@@ -52,18 +52,26 @@ function InlineSegments({
         if (!seg.isCode) return <span key={idx}>{seg.text}</span>;
         if (onSymbolClick) {
           return (
-            <button
+            <span
               key={idx}
-              type="button"
+              role="button"
+              tabIndex={0}
               className="mpr-inline-code mpr-inline-code-link"
               onClick={(e) => {
                 e.stopPropagation();
                 onSymbolClick(seg.text);
               }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onSymbolClick(seg.text);
+                }
+              }}
               title={symbolTitle ? `${symbolTitle}: ${seg.text}` : seg.text}
             >
               {seg.text}
-            </button>
+            </span>
           );
         }
         return (

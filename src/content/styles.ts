@@ -326,20 +326,23 @@ export const DRAWER_STYLES = `
   .mpr-inline-code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.88em;
-    padding: 0 4px;
+    padding: 1px 4px;
     border-radius: 3px;
     background: #f1f5f9;
     border: 1px solid #e2e8f0;
     color: #334155;
-    word-break: break-word;
+    overflow-wrap: anywhere;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
   .mpr-inline-code-link {
     display: inline;
     cursor: pointer;
+    text-align: left;
     color: #1d4ed8;
     background: #eff6ff;
     border-color: #bfdbfe;
-    line-height: 1.35;
+    line-height: 1.45;
     vertical-align: baseline;
     text-decoration: underline;
     text-decoration-style: dotted;
