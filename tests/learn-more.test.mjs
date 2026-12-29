@@ -159,6 +159,27 @@ test('parseStructuredBlocks splits bullet lists and paragraphs cleanly', async (
   assert.equal(blocks[0].items.length, 2);
 });
 
+test('inline code links use inline flow and left alignment so long symbols wrap cleanly', async () => {
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const React = await import('react');
+  const { InlineCodeText } = await loadTs('src/components/InlineCodeText.tsx');
+  const { DRAWER_STYLES } = await loadTs('src/content/styles.ts');
+
+  const html = renderToStaticMarkup(
+    React.createElement(InlineCodeText, {
+      text: 'Check `ShouldReadAndFilterFailedRequestCategoryHeader`: when enabled.',
+      onSymbolClick: () => {},
+      symbolTitle: 'Jump to symbol',
+    }),
+  );
+
+  assert.match(html, /<span[^>]*role="button"[^>]*tabIndex="0"[^>]*class="mpr-inline-code mpr-inline-code-link"/i);
+  assert.doesNotMatch(html, /<button[^>]*mpr-inline-code-link/i);
+  assert.match(DRAWER_STYLES, /\.mpr-inline-code\s*\{[^}]*overflow-wrap:\s*anywhere/s);
+  assert.match(DRAWER_STYLES, /\.mpr-inline-code\s*\{[^}]*box-decoration-break:\s*clone/s);
+  assert.match(DRAWER_STYLES, /\.mpr-inline-code-link\s*\{[^}]*text-align:\s*left/s);
+});
+
 test('normalizeSymbolForSearch and scoreLineForSymbol prioritize declarations over imports', async () => {
   const { normalizeSymbolForSearch, scoreLineForSymbol } = await loadTs(
     'src/features/pr-chapters/utils/symbol-navigator.ts',
